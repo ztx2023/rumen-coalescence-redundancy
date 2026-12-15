@@ -1,0 +1,23 @@
+# Raw sequencing data and large matrices
+*.fq
+*.fq.gz
+*.fastq
+*.fastq.gz
+*.bam
+*.sam
+*.xls
+*.xlsx
+*.docx
+
+# Credentials and logs
+*.log
+*password*
+*secret*
+*token*
+*.key
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
