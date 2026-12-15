@@ -239,7 +239,7 @@ ax_e.scatter([(lbi_dm+hbi_dm)/2], [(lbi_ch+hbi_ch)/2], marker='D', s=68, facecol
 ax_e.annotate('', xy=(mbi_dm, mbi_ch), xytext=((lbi_dm+hbi_dm)/2, (lbi_ch+hbi_ch)/2),
               arrowprops=dict(arrowstyle='-|>', color='#6A4C93', lw=2.0, mutation_scale=13), zorder=6)
 
-ax_e.text(0.96, 0.05, 'Win–Win Zone:\nHigh DM Digestion\n+ Low Methane', transform=ax_e.transAxes,
+ax_e.text(0.96, 0.05, 'Decoupled Zone:\nHigh DM Digestion\n+ Low Methane', transform=ax_e.transAxes,
           ha='right', va='bottom', fontsize=8.0, fontweight='bold', color='#6A4C93',
           bbox=dict(boxstyle='round,pad=0.3', fc='#F3EEF8', ec='#C5B0DC', lw=0.8))
 ax_e.set_xlabel('DM Degradation (%)', fontsize=9.2)
