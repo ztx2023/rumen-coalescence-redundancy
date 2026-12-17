@@ -1,8 +1,8 @@
-# Carrier Redundancy Decouples Carbon Rescue from Hydrogen Rewiring During Rumen Microbial Community Coalescence
+# Functional Redundancy Decouples Carbon Rescue from Methane Mitigation During Rumen Community Coalescence
 
 Official analysis code, processed statistical tables, and sample metadata supporting:
 
-> **Zhang T, Ma Z\*, Li F, Wang L, Zhang Z, Zhang S, Jia Y, Li W, Guan Z.** *Carrier redundancy decouples carbon rescue from hydrogen rewiring during rumen microbial community coalescence.* (2026)
+> **Zhang T, Zhang S, Li Q, Wang T, Chen L, Ma Z\*, Li F.** *Functional redundancy decouples carbon rescue from methane mitigation during rumen community coalescence.* (2026)
 
 ---
 
