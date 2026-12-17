@@ -33,9 +33,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.8,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 8.2,
-    'ytick.labelsize': 8.2,
-    'axes.labelsize': 9.2,
+    'xtick.labelsize': 9.5,
+    'ytick.labelsize': 9.5,
+    'axes.labelsize': 10.7,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -184,14 +184,14 @@ im_ab = ax_ab.imshow(ab_z, aspect='auto', cmap=cmap_ab, vmin=-1.6, vmax=1.6)
 ax_ab.axvline(1.5, color='white', lw=2.0, ls='--')
 ax_ab.axhline(n_g1 - 0.5, color='#111111', lw=1.8)
 ax_ab.axhline(n_g1 + n_g2 - 0.5, color='#111111', lw=1.8)
-ax_ab.set_xticks(range(5)); ax_ab.set_xticklabels(GRP_ORDER, fontsize=8.8, fontweight='bold')
+ax_ab.set_xticks(range(5)); ax_ab.set_xticklabels(GRP_ORDER, fontsize=10.2, fontweight='bold')
 ax_ab.tick_params(axis='x', length=0, pad=3)
-ax_ab.set_yticks(y_idx); ax_ab.set_yticklabels(ylabels, fontsize=8.3)
+ax_ab.set_yticks(y_idx); ax_ab.set_yticklabels(ylabels, fontsize=9.6)
 # Color y-tick labels by guild!
 guild_txt_cols = ['#005082']*n_g1 + ['#A6341B']*n_g2 + ['#5B2C6F']*len(trans_ids)
 for lbl_obj, c_t in zip(ax_ab.get_yticklabels(), guild_txt_cols):
     lbl_obj.set_color(c_t)
-ax_ab.set_title('a  Two-stage abundance\n(Row Z-score)', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_ab.set_title('a  Two-stage abundance\n(Row Z-score)', loc='left', fontsize=11.4, fontweight='bold', pad=10)
 
 # Treatment color blocks directly under Track 1
 ax_abi.set_xlim(-0.5, 4.5); ax_abi.set_ylim(0, 1); ax_abi.axis('off')
@@ -199,9 +199,9 @@ for ci, g in enumerate(GRP_ORDER):
     ax_abi.add_patch(Rectangle((ci - 0.38, 0.15), 0.76, 0.70, facecolor=GRP_PAL[g], edgecolor='#222222', lw=0.6))
 
 # Guild bracket labels on far left
-fig.text(0.012, 0.69, 'Biotic-Rescued\n(HBC → MBI)', rotation=90, va='center', ha='center', fontsize=9.0, fontweight='bold', color='#0072B2')
-fig.text(0.012, 0.39, 'LBC-Persistent\nin MBI', rotation=90, va='center', ha='center', fontsize=9.0, fontweight='bold', color='#C84B31')
-fig.text(0.012, 0.21, 'MBI\nEmergent', rotation=90, va='center', ha='center', fontsize=8.6, fontweight='bold', color='#6A4C93')
+fig.text(0.012, 0.69, 'Biotic-Rescued\n(HBC → MBI)', rotation=90, va='center', ha='center', fontsize=10.4, fontweight='bold', color='#0072B2')
+fig.text(0.012, 0.39, 'LBC-Persistent\nin MBI', rotation=90, va='center', ha='center', fontsize=10.4, fontweight='bold', color='#C84B31')
+fig.text(0.012, 0.21, 'MBI\nEmergent', rotation=90, va='center', ha='center', fontsize=10.0, fontweight='bold', color='#6A4C93')
 
 # Track 2: CAZyme Substrate Copy Count Bubble Matrix
 ax_cz.set_xlim(-0.5, len(SUB_GUILDS) - 0.5)
@@ -214,15 +214,15 @@ for i in range(n_mags):
         if v > 0:
             sz = 22 + min(v, 40) * 4.5
             ax_cz.scatter(j, i, s=sz, color='#00A896', alpha=0.85, edgecolor='#1D6F63', lw=0.6, zorder=3)
-            ax_cz.text(j, i, f'{int(v)}', ha='center', va='center', fontsize=6.5, color='white' if v >= 12 else '#111111', fontweight='bold', zorder=4)
+            ax_cz.text(j, i, f'{int(v)}', ha='center', va='center', fontsize=7.5, color='white' if v >= 12 else '#111111', fontweight='bold', zorder=4)
         else:
             ax_cz.scatter(j, i, s=8, color='#E5E5E5', zorder=2)
 ax_cz.set_xticks(range(len(SUB_GUILDS)))
-ax_cz.set_xticklabels(list(SUB_GUILDS.keys()), rotation=35, ha='right', fontsize=8.3, fontweight='bold')
+ax_cz.set_xticklabels(list(SUB_GUILDS.keys()), rotation=35, ha='right', fontsize=9.6, fontweight='bold')
 ax_cz.tick_params(axis='y', left=False, labelleft=False)
 ax_cz.spines['left'].set_visible(False)
 ax_cz.grid(True, axis='both', color='#F2F2F2', lw=0.6, zorder=0)
-ax_cz.set_title('b  CAZyme gene copies\n(by substrate)', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_cz.set_title('b  CAZyme gene copies\n(by substrate)', loc='left', fontsize=11.4, fontweight='bold', pad=10)
 
 # Track 3: Metabolic Module Matrix (VFA, Lactate, Hydrogenases, H2-Sinks)
 ax_mt.set_xlim(-0.5, len(met_cols) - 0.5)
@@ -242,16 +242,16 @@ for i in range(n_mags):
         if v > 0:
             sz = 55 + min(v, 8) * 14
             ax_mt.scatter(j, i, s=sz, marker='s', color=col_colors[j], alpha=0.88, edgecolor='#222222', lw=0.5, zorder=3)
-            ax_mt.text(j, i, f'{int(v)}', ha='center', va='center', fontsize=6.6, color='white', fontweight='bold', zorder=4)
+            ax_mt.text(j, i, f'{int(v)}', ha='center', va='center', fontsize=7.7, color='white', fontweight='bold', zorder=4)
         else:
             ax_mt.scatter(j, i, s=10, marker='s', color='#EFEFEF', zorder=2)
 
 ax_mt.set_xticks(range(len(met_cols)))
-ax_mt.set_xticklabels(met_cols, rotation=38, ha='right', fontsize=8.0, fontweight='bold')
+ax_mt.set_xticklabels(met_cols, rotation=38, ha='right', fontsize=9.3, fontweight='bold')
 ax_mt.tick_params(axis='y', left=False, labelleft=False)
 ax_mt.spines['left'].set_visible(False)
 ax_mt.grid(True, axis='both', color='#F2F2F2', lw=0.6, zorder=0)
-ax_mt.set_title(r'c  Single-genome VFA, lactate, hydrogenase & $\mathrm{H_2}$-sink repertoire', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_mt.set_title(r'c  Single-genome VFA, lactate, hydrogenase & $\mathrm{H_2}$-sink repertoire', loc='left', fontsize=11.4, fontweight='bold', pad=10)
 
 # Track 4: Acid-Tolerance (F0F1-ATPase & Genome Mb) Horizontal Bar Track
 ax_tr.axhline(n_g1 - 0.5, color='#111111', lw=1.8)
@@ -259,18 +259,18 @@ ax_tr.axhline(n_g1 + n_g2 - 0.5, color='#111111', lw=1.8)
 ax_tr.barh(y_idx - 0.18, atp_v.values, height=0.34, color='#C84B31', alpha=0.85, label=r'$\mathrm{F_0F_1}$-ATPase', zorder=3)
 ax_tr.barh(y_idx + 0.18, len_v.values, height=0.34, color='#0072B2', alpha=0.78, label='Genome (Mb)', zorder=3)
 ax_tr.set_xlim(0, max(atp_v.max(), len_v.max()) * 1.25)
-ax_tr.set_xlabel('Gene Copies / Mb', fontsize=8.8, fontweight='bold')
+ax_tr.set_xlabel('Gene Copies / Mb', fontsize=10.2, fontweight='bold')
 ax_tr.tick_params(axis='y', left=False, labelleft=False)
 ax_tr.spines['left'].set_visible(False)
 ax_tr.xaxis.grid(True, color='#EFEFEF', lw=0.7, zorder=0)
-ax_tr.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.3, loc='lower right')
-ax_tr.set_title('d  Acid pump &\ngenome size', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_tr.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.5, loc='lower right')
+ax_tr.set_title('d  Acid pump &\ngenome size', loc='left', fontsize=11.4, fontweight='bold', pad=10)
 
 # Colorbar for Track 1 cleanly at bottom left
 cax = fig.add_axes([0.17, 0.045, 0.16, 0.016])
 cb = plt.colorbar(im_ab, cax=cax, orientation='horizontal')
-cb.set_label('Abundance Z-score', fontsize=8.0)
-cb.ax.tick_params(labelsize=7.5)
+cb.set_label('Abundance Z-score', fontsize=9.3)
+cb.ax.tick_params(labelsize=8.7)
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'Figure6_Flagship_MAG_Blueprint.{ext}')

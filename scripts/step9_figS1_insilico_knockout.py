@@ -30,9 +30,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.9,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 8.6,
-    'ytick.labelsize': 8.6,
-    'axes.labelsize': 9.6,
+    'xtick.labelsize': 10.7,
+    'ytick.labelsize': 10.7,
+    'axes.labelsize': 11.9,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -206,15 +206,15 @@ ax_a.axhline(hbi_nife1d_mean, color='#0072B2', ls=':', lw=1.6, label=f'HBI basel
 ax_a.annotate('Top 8 MAGs (10%)\ndrop below HBI\n(−42.0%, P = 0.002)',
               xy=(10, df_p.loc[1, 'NiFe1d_mean']), xytext=(26, 22.8),
               arrowprops=dict(arrowstyle='->', color='#C84B31', lw=1.2),
-              fontsize=7.8, fontweight='bold', color='#8E2E1C',
+              fontsize=9.7, fontweight='bold', color='#8E2E1C',
               bbox=dict(boxstyle='round,pad=0.25', fc='#FFF6F4', ec='#E6B0AA', lw=0.7))
 ax_a.set_xlim(-4, 105); ax_a.set_ylim(10, 36.5)
 ax_a.set_xticks([0, 20, 40, 60, 80, 100])
 ax_a.set_xlabel('LBC-Persistent MAGs Removed (%)')
 ax_a.set_ylabel(r'MBI Community NiFe1d ($\times 10^3$ TPM$\cdot$copy)')
-ax_a.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.2, loc='lower left')
-ax_a.text(-0.16, 1.13, 'a', transform=ax_a.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_a.set_title('Removal of 77 LBC-Persistent MAGs (0.64% catalog)', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_a.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.9, loc='lower left')
+ax_a.text(-0.16, 1.13, 'a', transform=ax_a.transAxes, fontsize=17.4, fontweight='bold', va='top', ha='left')
+ax_a.set_title('Removal of 77 LBC-Persistent MAGs (0.64% catalog)', loc='left', fontsize=12.2, fontweight='bold', pad=10)
 
 # Panel B: NiFe1/FeFe uptake-to-production ratio collapse
 ax_b = fig.add_subplot(gs[1])
@@ -227,15 +227,15 @@ ax_b.axhline(hbi_ratio_mean, color='#0072B2', ls=':', lw=1.6, label=f'HBI baseli
 ax_b.annotate('Top 8 MAGs erase\n90.2% of MBI gain\n(P = 0.002)',
               xy=(10, df_p.loc[1, 'Ratio_mean']), xytext=(28, 0.197),
               arrowprops=dict(arrowstyle='->', color='#6A4C93', lw=1.2),
-              fontsize=7.8, fontweight='bold', color='#4B2E70',
+              fontsize=9.7, fontweight='bold', color='#4B2E70',
               bbox=dict(boxstyle='round,pad=0.25', fc='#F8F5FC', ec='#CBBCE0', lw=0.7))
 ax_b.set_xlim(-4, 105); ax_b.set_ylim(0.145, 0.258)
 ax_b.set_xticks([0, 20, 40, 60, 80, 100])
 ax_b.set_xlabel('LBC-Persistent MAGs Removed (%)')
 ax_b.set_ylabel(r'MBI Uptake / Production Ratio (NiFe1 / FeFe)')
-ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.2, loc='lower left')
-ax_b.text(-0.16, 1.13, 'b', transform=ax_b.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_b.set_title(r'Erasure of MBI chimeric $\mathrm{H_2}$-uptake advantage', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.9, loc='lower left')
+ax_b.text(-0.16, 1.13, 'b', transform=ax_b.transAxes, fontsize=17.4, fontweight='bold', va='top', ha='left')
+ax_b.set_title(r'Erasure of MBI chimeric $\mathrm{H_2}$-uptake advantage', loc='left', fontsize=12.2, fontweight='bold', pad=10)
 
 # Panel C: 199 Biotic-Rescued MAGs removal on 29 rescued CAZymes
 ax_c = fig.add_subplot(gs[2])
@@ -248,15 +248,15 @@ ax_c.axhline(lbi_c29_mean, color='#E69F00', ls=':', lw=1.7, label=f'LBI baseline
 ax_c.annotate('Top 40 Rescuers (20%)\ndrop below LBI\n(−17.3%, P = 0.002)',
               xy=(20, df_r.loc[1, 'CAZy29_mean']), xytext=(38, 2.86),
               arrowprops=dict(arrowstyle='->', color='#0072B2', lw=1.2),
-              fontsize=7.8, fontweight='bold', color='#004E7C',
+              fontsize=9.7, fontweight='bold', color='#004E7C',
               bbox=dict(boxstyle='round,pad=0.25', fc='#F2F8FC', ec='#A9CCE3', lw=0.7))
 ax_c.set_xlim(-4, 105); ax_c.set_ylim(2.25, 3.72)
 ax_c.set_xticks([0, 20, 40, 60, 80, 100])
 ax_c.set_xlabel('Biotic-Rescued MAGs Removed (%)')
 ax_c.set_ylabel(r'29 Rescued CAZymes ($\times 10^6$ TPM$\cdot$copy)')
-ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.2, loc='lower left')
-ax_c.text(-0.16, 1.13, 'c', transform=ax_c.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_c.set_title('Removal of 199 Rescuer MAGs (1.64% catalog)', loc='left', fontsize=9.8, fontweight='bold', pad=10)
+ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.9, loc='lower left')
+ax_c.text(-0.16, 1.13, 'c', transform=ax_c.transAxes, fontsize=17.4, fontweight='bold', va='top', ha='left')
+ax_c.set_title('Removal of 199 Rescuer MAGs (1.64% catalog)', loc='left', fontsize=12.2, fontweight='bold', pad=10)
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'FigureS1_InSilico_Counterfactual_Knockout.{ext}')

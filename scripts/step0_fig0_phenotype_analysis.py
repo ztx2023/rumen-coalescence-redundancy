@@ -35,9 +35,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.85,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 8.8,
-    'ytick.labelsize': 8.8,
-    'axes.labelsize': 9.6,
+    'xtick.labelsize': 10.9,
+    'ytick.labelsize': 10.9,
+    'axes.labelsize': 11.9,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -194,7 +194,7 @@ def plot_paired_pheno(ax, metric, ylabel, tag, title_str, show_exp=False):
     h = yr * 0.035
     def brk(x1, x2, y, txt, col='#222222'):
         ax.plot([x1, x1, x2, x2], [y, y+h, y+h, y], lw=0.85, c=col)
-        ax.text((x1+x2)/2, y+h+yr*0.01, txt, ha='center', va='bottom', fontsize=8.0, fontweight='bold' if '*' in txt else 'normal', color=col)
+        ax.text((x1+x2)/2, y+h+yr*0.01, txt, ha='center', va='bottom', fontsize=9.9, fontweight='bold' if '*' in txt else 'normal', color=col)
 
     brk(POS[0], POS[1], ymax + yr*0.05, p_star(row['p_S1_W']))
     brk(POS[2], POS[3], ymax + yr*0.05, p_star(row['p_LM_W']), '#6A4C93' if row['p_LM_W'] < 0.05 else '#444444')
@@ -202,10 +202,10 @@ def plot_paired_pheno(ax, metric, ylabel, tag, title_str, show_exp=False):
     brk(POS[2], POS[4], ymax + yr*0.31, p_star(row['p_LH_W']))
 
     ax.set_ylim(ymin - yr*0.10, ymax + yr*0.48)
-    ax.set_xticks(POS); ax.set_xticklabels(GRP_ORDER, fontsize=8.8, fontweight='bold')
-    ax.set_ylabel(ylabel, fontsize=9.2)
-    ax.text(-0.14, 1.09, tag, transform=ax.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-    ax.set_title(title_str, loc='left', fontsize=10.0, fontweight='bold', pad=10)
+    ax.set_xticks(POS); ax.set_xticklabels(GRP_ORDER, fontsize=10.9, fontweight='bold')
+    ax.set_ylabel(ylabel, fontsize=11.4)
+    ax.text(-0.14, 1.09, tag, transform=ax.transAxes, fontsize=17.4, fontweight='bold', va='top', ha='left')
+    ax.set_title(title_str, loc='left', fontsize=12.4, fontweight='bold', pad=10)
 
 # Panels a-d: 4 Core Paired Phenotypes (with physically exact CH4 yield & intensity units!)
 plot_paired_pheno(fig.add_subplot(outer[0, 0]), 'pH', 'Fermentation pH', 'a', 'pH recovers in Stage 2 (all HBC buffer)')
@@ -240,13 +240,13 @@ ax_e.annotate('', xy=(mbi_dm, mbi_ch), xytext=((lbi_dm+hbi_dm)/2, (lbi_ch+hbi_ch
               arrowprops=dict(arrowstyle='-|>', color='#6A4C93', lw=2.0, mutation_scale=13), zorder=6)
 
 ax_e.text(0.96, 0.05, 'Decoupled Zone:\nHigh DM Digestion\n+ Low Methane', transform=ax_e.transAxes,
-          ha='right', va='bottom', fontsize=8.0, fontweight='bold', color='#6A4C93',
+          ha='right', va='bottom', fontsize=9.9, fontweight='bold', color='#6A4C93',
           bbox=dict(boxstyle='round,pad=0.3', fc='#F3EEF8', ec='#C5B0DC', lw=0.8))
-ax_e.set_xlabel('DM Degradation (%)', fontsize=9.2)
-ax_e.set_ylabel(r'$\mathrm{CH_4}$ Yield (mL/g incubated DM)', fontsize=9.2)
-ax_e.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.4, loc='upper left')
-ax_e.text(-0.14, 1.09, 'e', transform=ax_e.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_e.set_title(r'Stage 2 trade-off: MBI achieves high digestion + low $\mathrm{CH_4}$', loc='left', fontsize=10.0, fontweight='bold', pad=10)
+ax_e.set_xlabel('DM Degradation (%)', fontsize=11.4)
+ax_e.set_ylabel(r'$\mathrm{CH_4}$ Yield (mL/g incubated DM)', fontsize=11.4)
+ax_e.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=9.2, loc='upper left')
+ax_e.text(-0.14, 1.09, 'e', transform=ax_e.transAxes, fontsize=17.4, fontweight='bold', va='top', ha='left')
+ax_e.set_title(r'Stage 2 trade-off: high digestion + low $\mathrm{CH_4}$', loc='left', fontsize=12.4, fontweight='bold', pad=10)
 
 # Panel f: Non-Additivity Deviation Forest Plot (MBI vs Expected 0.5*(LBI+HBI), % deviation)
 ax_f = fig.add_subplot(outer[1, 2])
@@ -277,14 +277,14 @@ for i, (mcol, mlab) in enumerate(f_metrics):
     if st != 'ns':
         xpos = mu - ci - 1.5 if mu < 0 else mu + ci + 1.5
         ha_s = 'right' if mu < 0 else 'left'
-        ax_f.text(xpos, i, st, va='center', ha=ha_s, fontsize=8.2, fontweight='bold', color=col_dot)
+        ax_f.text(xpos, i, st, va='center', ha=ha_s, fontsize=10.2, fontweight='bold', color=col_dot)
 
-ax_f.set_yticks(yf); ax_f.set_yticklabels([x[1] for x in f_metrics], fontsize=8.4, fontweight='bold')
+ax_f.set_yticks(yf); ax_f.set_yticklabels([x[1] for x in f_metrics], fontsize=10.4, fontweight='bold')
 ax_f.invert_yaxis()
 ax_f.set_xlim(-42, 24)
-ax_f.set_xlabel('Non-Additive Deviation: (MBI − Expected) / Expected (%)', fontsize=8.8)
-ax_f.text(-0.22, 1.09, 'f', transform=ax_f.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_f.set_title('Transgressive non-additivity in MBI (mean ± 95% CI)', loc='left', fontsize=10.0, fontweight='bold', pad=10)
+ax_f.set_xlabel('Non-Additive Deviation: (MBI − Expected) / Expected (%)', fontsize=10.9)
+ax_f.text(-0.22, 1.09, 'f', transform=ax_f.transAxes, fontsize=17.4, fontweight='bold', va='top', ha='left')
+ax_f.set_title('Transgressive non-additivity in MBI (mean ± 95% CI)', loc='left', fontsize=12.4, fontweight='bold', pad=10)
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'Figure0_Fermentation_Phenotypes.{ext}')

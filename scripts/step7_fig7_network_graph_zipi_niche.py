@@ -34,9 +34,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.85,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 8.8,
-    'ytick.labelsize': 8.8,
-    'axes.labelsize': 9.6,
+    'xtick.labelsize': 10.6,
+    'ytick.labelsize': 10.6,
+    'axes.labelsize': 11.5,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -272,9 +272,9 @@ def draw_bipartite_ring(ax, edges, title_str, panel_tag):
     ax.set_xlim(-1.25, 1.25); ax.set_ylim(-1.25, 1.25)
     ax.set_aspect('equal'); ax.axis('off')
     ax.text(0, 0, f"Archaea\n(n={len(ar_nodes)})\n\n{len(edges)} edges\n+{n_pos} / -{n_neg}",
-            ha='center', va='center', fontsize=8.0, fontweight='bold', color='#222222')
-    ax.text(-0.06, 1.05, panel_tag, transform=ax.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-    ax.set_title(title_str, loc='left', fontsize=10.2, fontweight='bold', pad=8)
+            ha='center', va='center', fontsize=9.6, fontweight='bold', color='#222222')
+    ax.text(-0.06, 1.05, panel_tag, transform=ax.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
+    ax.set_title(title_str, loc='left', fontsize=12.2, fontweight='bold', pad=8)
 
 # Panels A & B: Direct Visual Comparison HBI vs MBI Bacteria-Archaea Cross-Kingdom Networks
 ax_a = fig.add_subplot(gs_top[0])
@@ -292,7 +292,7 @@ leg_net = [
     Line2D([0], [0], marker='o', color='w', markerfacecolor='#C84B31', ms=6.5, label='Bacillota_C'),
 ]
 fig.legend(handles=leg_net, loc='center', bbox_to_anchor=(0.515, 0.505), ncol=6, frameon=True,
-           facecolor='white', edgecolor='#DDDDDD', fontsize=8.0, handlelength=1.4, columnspacing=1.1)
+           facecolor='white', edgecolor='#DDDDDD', fontsize=9.6, handlelength=1.4, columnspacing=1.1)
 
 # ---------------- PANEL C: ZI-PI KEYSTONE TAXA (JULY STAGE 2 NETWORKS) ----------------
 ax_c = fig.add_subplot(gs_bot[0])
@@ -303,16 +303,16 @@ for g, mk in [('LBI', 'o'), ('MBI', '^'), ('HBI', 's')]:
                  edgecolor='white', lw=0.35, label=f"{g} (Connectors = {n_conn})", zorder=3)
 ax_c.axvline(0.62, color='#333333', ls='--', lw=0.95)
 ax_c.axhline(2.5, color='#333333', ls='--', lw=0.95)
-ax_c.text(0.80, 2.75, 'Network hubs', fontsize=7.8, color='#555555', ha='center')
-ax_c.text(0.80, -2.05, 'Connectors', fontsize=8.2, color='#222222', ha='center', fontweight='bold')
-ax_c.text(0.49, 2.75, 'Module hubs', fontsize=8.0, color='#222222', ha='center', fontweight='bold')
-ax_c.text(0.28, -2.05, 'Peripherals', fontsize=7.8, color='#555555', ha='center')
+ax_c.text(0.80, 2.75, 'Network hubs', fontsize=9.4, color='#555555', ha='center')
+ax_c.text(0.80, -2.05, 'Connectors', fontsize=9.8, color='#222222', ha='center', fontweight='bold')
+ax_c.text(0.49, 2.75, 'Module hubs', fontsize=9.6, color='#222222', ha='center', fontweight='bold')
+ax_c.text(0.28, -2.05, 'Peripherals', fontsize=9.4, color='#555555', ha='center')
 ax_c.set_xlim(-0.04, 0.96); ax_c.set_ylim(-2.4, 3.25)
 ax_c.set_xlabel('Among-Module Connectivity (Pi)')
 ax_c.set_ylabel('Within-Module Connectivity (Zi)')
-ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.3, loc='upper left', handletextpad=0.3, borderpad=0.35)
-ax_c.text(-0.15, 1.09, 'c', transform=ax_c.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_c.set_title('Zi–Pi keystone classification', loc='left', fontsize=10.0, fontweight='bold', pad=10)
+ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.8, loc='upper left', handletextpad=0.3, borderpad=0.35)
+ax_c.text(-0.15, 1.09, 'c', transform=ax_c.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
+ax_c.set_title('Zi–Pi keystone classification', loc='left', fontsize=12.0, fontweight='bold', pad=10)
 
 # ---------------- PANEL D: TARGETED HUB-REMOVAL ROBUSTNESS (CONSOLIDATED) ----------------
 ax_d = fig.add_subplot(gs_bot[1])
@@ -325,9 +325,9 @@ ax_d.set_xlabel('Targeted Hub Removal (%)')
 ax_d.set_ylabel('Natural Connectivity')
 ax_d.set_xlim(-2, 42)
 ax_d.set_xticks([0, 10, 20, 30, 40])
-ax_d.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.8, loc='upper right')
-ax_d.text(-0.18, 1.09, 'd', transform=ax_d.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_d.set_title('Targeted network robustness', loc='left', fontsize=10.0, fontweight='bold', pad=10)
+ax_d.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=9.4, loc='upper right')
+ax_d.text(-0.18, 1.09, 'd', transform=ax_d.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
+ax_d.set_title('Targeted network robustness', loc='left', fontsize=12.0, fontweight='bold', pad=10)
 
 # ---------------- PANEL E: NICHE OVERLAP & BETA PARTITIONING ----------------
 gs_e = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_bot[2], width_ratios=[1.05, 1.0], wspace=0.34)
@@ -340,12 +340,12 @@ ax_e1.yaxis.grid(True, linestyle='-', color='#EFEFEF', lw=0.7, zorder=0)
 ax_e1.bar(x1, pianka_df['mean_Ojk'], width=0.56, color=[GRP_PAL[g] for g in GRP_ORDER],
           edgecolor='#222222', lw=0.6, alpha=0.88, zorder=3)
 for i, r in pianka_df.iterrows():
-    ax_e1.text(i, r['mean_Ojk'] + 0.008, f"{r['mean_Ojk']:.3f}", ha='center', va='bottom', fontsize=7.2, fontweight='bold')
+    ax_e1.text(i, r['mean_Ojk'] + 0.008, f"{r['mean_Ojk']:.3f}", ha='center', va='bottom', fontsize=8.6, fontweight='bold')
 ax_e1.axvline(1.5, color='#666666', ls='--', lw=0.9)
-ax_e1.set_xticks(x1); ax_e1.set_xticklabels(GRP_ORDER, fontsize=8.2, fontweight='bold')
+ax_e1.set_xticks(x1); ax_e1.set_xticklabels(GRP_ORDER, fontsize=9.8, fontweight='bold')
 ax_e1.set_ylim(0.70, 0.90)
 ax_e1.set_ylabel("Pianka's Niche Overlap (Ojk)")
-ax_e1.set_title('Niche overlap (Top 300)', loc='left', fontsize=9.6, fontweight='bold', pad=10)
+ax_e1.set_title('Niche overlap (Top 300)', loc='left', fontsize=11.5, fontweight='bold', pad=10)
 
 # E2: Beta-diversity Partitioning (Turnover vs Nestedness)
 x2 = np.arange(len(part_df))
@@ -353,14 +353,14 @@ ax_e2.yaxis.grid(True, linestyle='-', color='#EFEFEF', lw=0.7, zorder=0)
 ax_e2.bar(x2, part_df['Turnover'], width=0.56, color='#0072B2', alpha=0.88, edgecolor='white', lw=0.5, label='Turnover', zorder=3)
 ax_e2.bar(x2, part_df['Nestedness'], bottom=part_df['Turnover'], width=0.56, color='#E69F00', alpha=0.90, edgecolor='white', lw=0.5, label='Nestedness', zorder=3)
 for i, r in part_df.iterrows():
-    ax_e2.text(i, r['Beta_Sor'] + 0.004, f"{r['Nest_Pct']:.0f}%\nnest.", ha='center', va='bottom', fontsize=7.2, fontweight='bold', color='#222222')
-ax_e2.set_xticks(x2); ax_e2.set_xticklabels(part_df['Pair'], rotation=24, ha='right', fontsize=7.6, fontweight='bold')
+    ax_e2.text(i, r['Beta_Sor'] + 0.004, f"{r['Nest_Pct']:.0f}%\nnest.", ha='center', va='bottom', fontsize=8.6, fontweight='bold', color='#222222')
+ax_e2.set_xticks(x2); ax_e2.set_xticklabels(part_df['Pair'], rotation=24, ha='right', fontsize=9.1, fontweight='bold')
 ax_e2.set_ylim(0, part_df['Beta_Sor'].max() * 1.34)
 ax_e2.set_ylabel('Sørenson Dissimilarity')
-ax_e2.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.2, loc='upper right')
-ax_e2.set_title(r'$\beta$-diversity partitioning', loc='left', fontsize=9.6, fontweight='bold', pad=10)
+ax_e2.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.6, loc='upper right')
+ax_e2.set_title(r'$\beta$-diversity partitioning', loc='left', fontsize=11.5, fontweight='bold', pad=10)
 
-ax_e1.text(-0.28, 1.09, 'e', transform=ax_e1.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
+ax_e1.text(-0.28, 1.09, 'e', transform=ax_e1.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'Figure7_Network_ZiPi_Niche.{ext}')

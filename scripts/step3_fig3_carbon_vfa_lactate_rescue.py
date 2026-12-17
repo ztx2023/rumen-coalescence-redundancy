@@ -53,9 +53,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.85,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 9.0,
-    'ytick.labelsize': 8.8,
-    'axes.labelsize': 9.8,
+    'xtick.labelsize': 10.8,
+    'ytick.labelsize': 10.6,
+    'axes.labelsize': 11.8,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -196,13 +196,13 @@ mat_c = top_cazy[GRP_ORDER].values
 Zc = (mat_c - mat_c.mean(axis=1, keepdims=True)) / (mat_c.std(axis=1, keepdims=True) + 1e-9)
 im = ax_hm.imshow(Zc, aspect='auto', cmap=cmap_ref, vmin=-1.65, vmax=1.65)
 ax_hm.axvline(1.5, color='white', lw=2.2, ls='--')
-ax_hm.set_xticks(range(5)); ax_hm.set_xticklabels(GRP_ORDER, fontsize=9.2, fontweight='bold')
+ax_hm.set_xticks(range(5)); ax_hm.set_xticklabels(GRP_ORDER, fontsize=11.0, fontweight='bold')
 ax_hm.tick_params(axis='x', length=0, pad=3)
 ax_hm.set_yticks(range(len(top_cazy)))
-ax_hm.set_yticklabels(top_cazy['Feature'].values, fontsize=8.6, fontweight='bold')
+ax_hm.set_yticklabels(top_cazy['Feature'].values, fontsize=10.3, fontweight='bold')
 for i, r in top_cazy.iterrows():
     st = p_star(r['FDR_LM'])
-    ax_hm.text(3, i, st, ha='center', va='center', fontsize=8.2, fontweight='bold',
+    ax_hm.text(3, i, st, ha='center', va='center', fontsize=9.8, fontweight='bold',
                color='white' if Zc[i, 3] > 0.55 else '#111111')
 
 # Treatment color blocks directly under heatmap columns
@@ -211,23 +211,23 @@ for ci, g in enumerate(GRP_ORDER):
     ax_ai.add_patch(Rectangle((ci - 0.36, 0.15), 0.72, 0.70, facecolor=GRP_PAL[g], edgecolor='#222222', lw=0.65))
 
 cbar = plt.colorbar(im, cax=ax_cb, orientation='horizontal')
-cbar.set_label('Row Z-score (Relative CAZyme CPM)', fontsize=8.2)
-cbar.ax.tick_params(labelsize=7.8)
+cbar.set_label('Row Z-score (Relative CAZyme CPM)', fontsize=9.8)
+cbar.ax.tick_params(labelsize=9.4)
 
 # Neff bar track aligned row-by-row
 neff_vals = top_cazy['N_eff'].fillna(0).values
 y_c = np.arange(len(top_cazy))
 ax_nf.barh(y_c, neff_vals, height=0.62, color='#00A896', alpha=0.88, edgecolor='#1D6F63', lw=0.5)
 for i, nv in enumerate(neff_vals):
-    ax_nf.text(nv + 3.0, i, f'{nv:.0f}', va='center', ha='left', fontsize=7.6, color='#222222', fontweight='bold')
+    ax_nf.text(nv + 3.0, i, f'{nv:.0f}', va='center', ha='left', fontsize=9.1, color='#222222', fontweight='bold')
 ax_nf.set_xlim(0, max(neff_vals) * 1.38)
-ax_nf.set_xlabel(r'$N_{\mathrm{eff}}$', fontsize=9.0, fontweight='bold')
+ax_nf.set_xlabel(r'$N_{\mathrm{eff}}$', fontsize=10.8, fontweight='bold')
 ax_nf.tick_params(axis='y', left=False, labelleft=False)
 ax_nf.spines['left'].set_visible(False)
 
-ax_hm.text(-0.18, 1.09, 'a', transform=ax_hm.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
+ax_hm.text(-0.18, 1.09, 'a', transform=ax_hm.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
 ax_hm.set_title(f'Biotic-rescued CAZymes (n={len(resc_cazy)}) & carrier redundancy (* = MBI vs LBI)',
-                loc='left', fontsize=10.3, fontweight='bold', pad=10)
+                loc='left', fontsize=12.4, fontweight='bold', pad=10)
 
 # Panel B: Substrate-Targeted CAZyme Guilds (Stage 2 LBI vs MBI vs HBI, clean reference bar+SEM style)
 gs_b = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=row1[1], height_ratios=[11.0, 0.9], hspace=0.06)
@@ -261,17 +261,17 @@ for i, gc_name in enumerate(g_cols_plot):
         ref = guild_s.loc[grp_cols['HBI'], gc_name].mean()
         ytop = max(guild_s.loc[grp_cols[g], gc_name].mean() / ref for g in ['LBI', 'MBI', 'HBI']) + 0.045
         ax_b.plot([i - w_b, i - w_b, i, i], [ytop, ytop+0.015, ytop+0.015, ytop], lw=0.8, c='#222222')
-        ax_b.text(i - w_b/2, ytop+0.016, st, ha='center', va='bottom', fontsize=8.2, fontweight='bold')
+        ax_b.text(i - w_b/2, ytop+0.016, st, ha='center', va='bottom', fontsize=9.8, fontweight='bold')
 
 ax_b.set_xlim(-0.55, len(g_cols_plot) - 0.45)
 ax_bi.set_xlim(-0.55, len(g_cols_plot) - 0.45); ax_bi.set_ylim(0, 1); ax_bi.axis('off')
 ax_b.set_ylim(0.82, 1.24)
-ax_b.set_xticks(xb); ax_b.set_xticklabels(g_cols_plot, fontsize=8.8, fontweight='bold')
+ax_b.set_xticks(xb); ax_b.set_xticklabels(g_cols_plot, fontsize=10.6, fontweight='bold')
 ax_b.tick_params(axis='x', length=0, pad=5)
 ax_b.set_ylabel('Relative Guild Abundance (HBI = 1.0)')
-ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=3, loc='upper right', fontsize=8.0)
-ax_b.text(-0.14, 1.09, 'b', transform=ax_b.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_b.set_title('Stage 2 substrate-targeted CAZyme guilds (MBI resets to HBI)', loc='left', fontsize=10.3, fontweight='bold', pad=10)
+ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=3, loc='upper right', fontsize=9.6)
+ax_b.text(-0.14, 1.09, 'b', transform=ax_b.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
+ax_b.set_title('Stage 2 substrate-targeted CAZyme guilds (MBI resets to HBI)', loc='left', fontsize=12.4, fontweight='bold', pad=10)
 
 # ---------------- ROW 2: PANEL C (VFA & LACTATE GENUS-STACKED PATHWAY BARS + FLOW DIAGRAM) ----------------
 gs_c = gridspec.GridSpecFromSubplotSpec(3, 1, subplot_spec=outer[1], height_ratios=[5.0, 0.45, 1.75], hspace=0.06)
@@ -318,22 +318,22 @@ for ei, (ename, _) in enumerate(FOCAL_ENZYMES):
         y1 = top_s1 + ymax_c * 0.03
         x1, x2 = c + bar_offsets[0], c + bar_offsets[1]
         ax_c_bar.plot([x1, x1, x2, x2], [y1, y1+h_tk, y1+h_tk, y1], lw=0.8, c='#222222')
-        ax_c_bar.text((x1+x2)/2, y1+h_tk, st1, ha='center', va='bottom', fontsize=8.0, fontweight='bold')
+        ax_c_bar.text((x1+x2)/2, y1+h_tk, st1, ha='center', va='bottom', fontsize=9.6, fontweight='bold')
     st_lh = p_star(r['p_lh']); st_lm = p_star(r['p_lm'])
     if st_lh:
         y2 = top_s2 + ymax_c * 0.03
         x1, x2 = c + bar_offsets[2], c + bar_offsets[4]
         ax_c_bar.plot([x1, x1, x2, x2], [y2, y2+h_tk, y2+h_tk, y2], lw=0.8, c='#222222')
-        ax_c_bar.text((x1+x2)/2, y2+h_tk, st_lh, ha='center', va='bottom', fontsize=8.0, fontweight='bold')
+        ax_c_bar.text((x1+x2)/2, y2+h_tk, st_lh, ha='center', va='bottom', fontsize=9.6, fontweight='bold')
     elif st_lm:
         y2 = top_s2 + ymax_c * 0.03
         x1, x2 = c + bar_offsets[2], c + bar_offsets[3]
         ax_c_bar.plot([x1, x1, x2, x2], [y2, y2+h_tk, y2+h_tk, y2], lw=0.8, c='#6A4C93')
-        ax_c_bar.text((x1+x2)/2, y2+h_tk, st_lm, ha='center', va='bottom', fontsize=8.0, fontweight='bold', color='#6A4C93')
+        ax_c_bar.text((x1+x2)/2, y2+h_tk, st_lm, ha='center', va='bottom', fontsize=9.6, fontweight='bold', color='#6A4C93')
 
-ax_c_bar.set_xticks(centers); ax_c_bar.set_xticklabels([e for e, _ in FOCAL_ENZYMES], fontsize=9.8, fontweight='bold')
+ax_c_bar.set_xticks(centers); ax_c_bar.set_xticklabels([e for e, _ in FOCAL_ENZYMES], fontsize=11.8, fontweight='bold')
 ax_c_bar.tick_params(axis='x', length=0, pad=5)
-ax_c_bar.set_ylabel(r'Relative Abundance ($\times 10^5$ TPM$\cdot$copy)', fontsize=9.5)
+ax_c_bar.set_ylabel(r'Relative Abundance ($\times 10^5$ TPM$\cdot$copy)', fontsize=11.4)
 yt = ax_c_bar.get_yticks(); ax_c_bar.set_yticks(yt)
 ax_c_bar.set_yticklabels([f'{y/1e5:.1f}' if y > 0 else '0' for y in yt])
 
@@ -341,20 +341,20 @@ ax_c_bar.set_yticklabels([f'{y/1e5:.1f}' if y > 0 else '0' for y in yt])
 h_gen = [Rectangle((0, 0), 1, 1, facecolor=gen_colors[g], edgecolor='white', lw=0.4)
          for g in ['Others'] + list(reversed(stack_order[1:]))]
 l_gen = ['Others'] + list(reversed(stack_order[1:]))
-leg_g = ax_c_bar.legend(h_gen, l_gen, title='Genus', title_fontsize=8.0, fontsize=7.1,
+leg_g = ax_c_bar.legend(h_gen, l_gen, title='Genus', title_fontsize=9.6, fontsize=8.5,
                         loc='upper left', bbox_to_anchor=(0.005, 0.99), frameon=True,
                         facecolor='white', edgecolor='#DDDDDD', ncol=2, handlelength=1.0, columnspacing=0.7, labelspacing=0.32)
 ax_c_bar.add_artist(leg_g)
 
 h_grp = [Rectangle((0, 0), 1, 1, facecolor=GRP_PAL[g], edgecolor='#222222', lw=0.6) for g in GRP_ORDER]
 ax_c_bar.legend(h_grp, ['LBC (S1)', 'HBC (S1)', 'LBI (S2)', 'MBI (S2)', 'HBI (S2)'],
-                title='Treatment', title_fontsize=8.2, fontsize=7.6,
+                title='Treatment', title_fontsize=9.8, fontsize=9.1,
                 loc='upper right', bbox_to_anchor=(0.995, 0.99), frameon=True,
                 facecolor='white', edgecolor='#DDDDDD', ncol=5, handlelength=1.2, columnspacing=0.9)
 
-ax_c_bar.text(-0.055, 1.08, 'c', transform=ax_c_bar.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
+ax_c_bar.text(-0.055, 1.08, 'c', transform=ax_c_bar.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
 ax_c_bar.set_title('VFA & lactate metabolic enzymes: genus-resolved rescue & cryptic carrier turnover',
-                   loc='left', fontsize=10.5, fontweight='bold', pad=10)
+                   loc='left', fontsize=12.6, fontweight='bold', pad=10)
 
 # Pathway ovals aligned cleanly under Panel C
 ax_c_pw.set_xlim(centers[0] - 0.65, centers[-1] + 0.65)
@@ -368,15 +368,15 @@ modules_c = [
 for mod in modules_c:
     for i, (mx, mname, col_m, ow) in enumerate(mod):
         ax_c_pw.add_patch(Ellipse((mx, 0.28), width=ow, height=0.36, facecolor=col_m, edgecolor='#222222', lw=0.7, alpha=0.90, zorder=3))
-        ax_c_pw.text(mx, -0.02, mname, ha='center', va='top', fontsize=8.3, fontweight='bold', color='#111111')
+        ax_c_pw.text(mx, -0.02, mname, ha='center', va='top', fontsize=10.0, fontweight='bold', color='#111111')
         if i < len(mod) - 1:
             xs = mx + ow/2 + 0.03; xe = mod[i+1][0] - mod[i+1][3]/2 - 0.03
             ax_c_pw.annotate('', xy=(xe, 0.28), xytext=(xs, 0.28),
                              arrowprops=dict(arrowstyle='-|>', color='#333333', lw=1.2, mutation_scale=10), zorder=2)
 
-ax_c_pw.text((centers[0]+centers[1])/2, -0.62, 'Acetate rescue (pta / ackA)', ha='center', va='top', fontsize=8.8, fontweight='bold', color='#0072B2')
-ax_c_pw.text(centers[3], -0.62, 'Butyrate cryptic turnover (bcd / buk / atoD)', ha='center', va='top', fontsize=8.8, fontweight='bold', color='#007A6E')
-ax_c_pw.text((centers[5]+centers[8])/2, -0.62, 'Lactate cross-feeding & propionate axes (ldhA / lutA / pct / MUT)', ha='center', va='top', fontsize=8.8, fontweight='bold', color='#C84B31')
+ax_c_pw.text((centers[0]+centers[1])/2, -0.62, 'Acetate rescue (pta / ackA)', ha='center', va='top', fontsize=10.6, fontweight='bold', color='#0072B2')
+ax_c_pw.text(centers[3], -0.62, 'Butyrate cryptic turnover (bcd / buk / atoD)', ha='center', va='top', fontsize=10.6, fontweight='bold', color='#007A6E')
+ax_c_pw.text((centers[5]+centers[8])/2, -0.62, 'Lactate cross-feeding & propionate axes (ldhA / lutA / pct / MUT)', ha='center', va='top', fontsize=10.6, fontweight='bold', color='#C84B31')
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'Figure3_Carbon_VFA_Lactate_Rescue.{ext}')

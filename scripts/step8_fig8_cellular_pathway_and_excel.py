@@ -217,9 +217,9 @@ zones = [
 for zx, zy, zw, zh, zfc, zec, ztitle in zones:
     ax.add_patch(FancyBboxPatch((zx, zy), zw, zh, boxstyle='round,pad=0.25,rounding_size=1.1',
                                 facecolor=zfc, edgecolor=zec, lw=1.2, alpha=0.88, zorder=1))
-    ax.text(zx + 1.0, zy + zh - 0.85, ztitle, fontsize=9.1, fontweight='bold', color='#1A1A1A', va='top', ha='left', zorder=2)
+    ax.text(zx + 1.0, zy + zh - 0.85, ztitle, fontsize=10.5, fontweight='bold', color='#1A1A1A', va='top', ha='left', zorder=2)
 
-def met_box(x, y, text, fc='#FFFFFF', ec='#333333', w=9.6, h=3.1, fs=8.3, bold=True):
+def met_box(x, y, text, fc='#FFFFFF', ec='#333333', w=9.6, h=3.1, fs=9.5, bold=True):
     ax.add_patch(FancyBboxPatch((x - w/2, y - h/2), w, h, boxstyle='round,pad=0.14,rounding_size=0.45',
                                 facecolor=fc, edgecolor=ec, lw=1.0, zorder=4))
     ax.text(x, y, text, ha='center', va='center', fontsize=fs, fontweight='bold' if bold else 'normal', color='#111111', zorder=5)
@@ -235,7 +235,7 @@ def draw_donut(cx, cy, props, center_txt, r_out=1.18, r_in=0.60):
                            facecolor=PHYLUM_COLORS[ph], edgecolor='white', lw=0.45, zorder=6))
         start -= ang
     ax.add_patch(Circle((cx, cy), r_in, facecolor='white', edgecolor='#CBD5E1', lw=0.35, zorder=7))
-    ax.text(cx, cy, center_txt, ha='center', va='center', fontsize=5.7, fontweight='bold', color='#1A1A1A', zorder=8)
+    ax.text(cx, cy, center_txt, ha='center', va='center', fontsize=6.6, fontweight='bold', color='#1A1A1A', zorder=8)
 
 def gene_node(x, y, label, key, cell_w=1.72, cell_h=1.18, donut_dy=-1.92, label_dy=0.78):
     """Italic gene title + 3-cell Log2FC heat-strip + paired M (MBI) & H (HBI) Phylum Donut Rings."""
@@ -249,8 +249,8 @@ def gene_node(x, y, label, key, cell_w=1.72, cell_h=1.18, donut_dy=-1.92, label_
         st = p_star(ps[k])
         if st:
             txt_c = 'white' if abs(fcs[k]) > 0.72 else '#111111'
-            ax.text(x0 + (k + 0.5)*cell_w, y, st, ha='center', va='center', fontsize=5.9, fontweight='bold', color=txt_c, zorder=6)
-    ax.text(x, y + label_dy, label, ha='center', va='bottom', fontsize=7.5, fontweight='bold', style='italic', color='#111111', zorder=7)
+            ax.text(x0 + (k + 0.5)*cell_w, y, st, ha='center', va='center', fontsize=6.8, fontweight='bold', color=txt_c, zorder=6)
+    ax.text(x, y + label_dy, label, ha='center', va='bottom', fontsize=8.6, fontweight='bold', style='italic', color='#111111', zorder=7)
     dm, dh = DONUTS[key]
     m_lbl = 'M*' if (p3 < 0.05 and f3 > 0) else 'M'
     h_lbl = 'H*' if (p3 < 0.05 and f3 < 0) else 'H'
@@ -263,7 +263,7 @@ def arrow(x1, y1, x2, y2, col='#333333', lw=1.35, style='-|>', rad=0.0):
 
 def h2_badge(x, y, txt=r'$\mathrm{H_2}$', col='#6A4C93'):
     ax.add_patch(Circle((x, y), radius=1.12, facecolor=col, edgecolor='white', lw=0.85, zorder=6))
-    ax.text(x, y, txt, ha='center', va='center', fontsize=6.5, fontweight='bold', color='white', zorder=7)
+    ax.text(x, y, txt, ha='center', va='center', fontsize=7.5, fontweight='bold', color='white', zorder=7)
 
 # ================= ZONE 1: CARBON DEGRADATION & VFA RESCUE =================
 met_box(11.0, 54.4, 'Plant Cell Wall\n(Fiber)', fc='#D4EFE8', ec='#009E73', w=10.6, h=3.6)
@@ -350,31 +350,31 @@ h2_badge(48.8, 26.8, r'$\mathrm{H_2}$', '#6A4C93')
 
 # ================= HEADER, SUBTITLE, 3-CELL KEY & COLORBAR =================
 ax.text(2.0, 71.8, 'Genome-resolved cellular metabolic model of carbon rescue and chimeric hydrogen rewiring',
-        fontsize=12.4, fontweight='bold', color='#111111', va='center', ha='left')
+        fontsize=12.8, fontweight='bold', color='#111111', va='center', ha='left')
 ax.text(2.0, 68.7, r'Donut Rings: Phylum Contribution in MBI (M) vs. HBI (H)  |  3-Cell Heat-Strips: [LBC/HBC | LBI/HBI | MBI/HBI] $\log_2\mathrm{FC}$ (*P < 0.05, **P < 0.01, ***P < 0.001)',
-        fontsize=8.6, color='#444444', va='center', ha='left')
+        fontsize=9.4, color='#444444', va='center', ha='left')
 
 # 3-cell key
-kx, ky = 72.5, 71.8
+kx, ky = 77.8, 71.8
 for k, (lab, col) in enumerate([('LBC/HBC', '#C84B31'), ('LBI/HBI', '#F4A261'), ('MBI/HBI', '#7986CB')]):
     ax.add_patch(Rectangle((kx + k*4.8, ky - 0.85), 4.6, 1.7, facecolor=col, edgecolor='#222222', lw=0.7))
-    ax.text(kx + k*4.8 + 2.3, ky, lab, ha='center', va='center', fontsize=6.4, fontweight='bold', color='white' if k != 1 else '#111111')
-ax.text(kx - 0.7, ky, '3-cell strip:', ha='right', va='center', fontsize=8.0, fontweight='bold', color='#222222')
+    ax.text(kx + k*4.8 + 2.3, ky, lab, ha='center', va='center', fontsize=7.4, fontweight='bold', color='white' if k != 1 else '#111111')
+ax.text(kx - 0.7, ky, '3-cell strip:', ha='right', va='center', fontsize=9.2, fontweight='bold', color='#222222')
 
 # Colorbar top right
 cax = fig.add_axes([0.825, 0.895, 0.125, 0.016])
 sm = ScalarMappable(cmap=cmap_fc, norm=norm_fc); sm.set_array([])
 cb = plt.colorbar(sm, cax=cax, orientation='horizontal')
-cb.set_label(r'$\log_2\mathrm{FC}$ (vs HBC/HBI)', fontsize=7.6, fontweight='bold')
+cb.set_label(r'$\log_2\mathrm{FC}$ (vs HBC/HBI)', fontsize=8.7, fontweight='bold')
 cb.set_ticks([-1.5, 0, 1.5])
-cb.ax.tick_params(labelsize=7.2)
+cb.ax.tick_params(labelsize=8.3)
 
 # ================= BOTTOM PHYLUM LEGEND BAR (CENTERED, ZERO CLIPPING) =================
 leg_x = 4.2
 leg_y = 2.4
 for ph in PHYLUM_ORDER:
     ax.add_patch(Rectangle((leg_x, leg_y - 0.55), 1.9, 1.1, facecolor=PHYLUM_COLORS[ph], edgecolor='#444444', lw=0.45))
-    ax.text(leg_x + 2.3, leg_y, ph, va='center', ha='left', fontsize=7.8, fontweight='bold', color='#222222')
+    ax.text(leg_x + 2.3, leg_y, ph, va='center', ha='left', fontsize=9.0, fontweight='bold', color='#222222')
     leg_x += (2.3 + len(ph) * 0.54 + 1.65)
 
 for ext in ['png', 'pdf', 'svg']:

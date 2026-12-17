@@ -46,11 +46,11 @@ plt.rcParams.update({
     'ytick.major.width': 0.8,
     'xtick.major.size': 3.5,
     'ytick.major.size': 3.5,
-    'xtick.labelsize': 9.0,
-    'ytick.labelsize': 9.0,
-    'axes.labelsize': 10.0,
-    'axes.titlesize': 10.5,
-    'legend.fontsize': 8.5,
+    'xtick.labelsize': 11.2,
+    'ytick.labelsize': 11.2,
+    'axes.labelsize': 12.4,
+    'axes.titlesize': 13.0,
+    'legend.fontsize': 10.5,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -265,7 +265,8 @@ for g in ORDER:
     dy = 0.062 if cy >= 0 else -0.068
     dx = 0.04 if g == 'HBI' else (-0.03 if g == 'LBC' else 0.0)
     if g == 'MBI': dy = -0.068; dx = -0.015
-    ax_pcoa.text(cx + dx, cy + dy, g, fontsize=9.2, fontweight='bold', color=PAL[g], ha='center', va='center',
+    if g == 'LBI': dy = 0.062; dx = 0.025
+    ax_pcoa.text(cx + dx, cy + dy, g, fontsize=11.4, fontweight='bold', color=PAL[g], ha='center', va='center',
                  bbox=dict(boxstyle='round,pad=0.16', fc='white', ec='none', alpha=0.80), zorder=7)
 
 ax_pcoa.axhline(0, color='#DDDDDD', lw=0.7, ls=':', zorder=0)
@@ -279,12 +280,12 @@ ax_pcoa.text(0.025, 0.03,
              f"All 5 groups: R² = {perm_df.loc[0,'Jul55_R2']:.3f}, P = 0.001\n"
              f"Stage 1 (LBC vs HBC): R² = {perm_df.loc[1,'Jul55_R2']:.3f}, P = 0.001\n"
              f"Stage 2 (LBI vs HBI):  R² = {perm_df.loc[3,'Jul55_R2']:.3f}, P = 0.001",
-             transform=ax_pcoa.transAxes, fontsize=7.6, va='bottom', ha='left',
+             transform=ax_pcoa.transAxes, fontsize=9.4, va='bottom', ha='left',
              bbox=dict(boxstyle='round,pad=0.32', fc='white', ec='#CCCCCC', lw=0.7, alpha=0.92), zorder=8)
 for ax_m in (ax_top, ax_right): ax_m.axis('off')
-ax_top.text(-0.08, 1.18, 'a', transform=ax_top.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_top.text(-0.08, 1.18, 'a', transform=ax_top.transAxes, fontsize=16.7, fontweight='bold', va='top', ha='left')
 ax_top.text(0.0, 1.15, 'Two-stage community trajectories & legacy (n = 55)', transform=ax_top.transAxes,
-            fontsize=10.2, fontweight='bold', va='top', ha='left', color='#111111')
+            fontsize=12.6, fontweight='bold', va='top', ha='left', color='#111111')
 
 # Panel b: Stage 2 Asymmetric Coalescence Raincloud
 ax_b = fig.add_subplot(outer[0, 1])
@@ -312,14 +313,14 @@ ym_max, ym_min = max(arr.max() for arr in b_data), min(arr.min() for arr in b_da
 yr = ym_max - ym_min
 def bracket(ax, x1, x2, y, h, txt):
     ax.plot([x1, x1, x2, x2], [y, y+h, y+h, y], lw=0.85, c='#222222')
-    ax.text((x1+x2)/2, y+h+yr*0.01, txt, ha='center', va='bottom', fontsize=8.3, color='#111111')
+    ax.text((x1+x2)/2, y+h+yr*0.01, txt, ha='center', va='bottom', fontsize=10.3, color='#111111')
 bracket(ax_b, 0, 1, ym_max + yr*0.06, yr*0.04, f"Paired Wilcoxon: {p_to_label(p_mh_ml)}")
 bracket(ax_b, 0, 2, ym_max + yr*0.21, yr*0.04, p_to_label(p_mh_lh))
 bracket(ax_b, 1, 2, ym_max + yr*0.36, yr*0.04, p_to_label(p_ml_lh))
 ax_b.set_ylim(ym_min - yr*0.10, ym_max + yr*0.52); ax_b.set_xlim(-0.45, 2.45)
-ax_b.set_xticks(b_pos); ax_b.set_xticklabels(b_labs, fontsize=8.6, fontweight='bold')
+ax_b.set_xticks(b_pos); ax_b.set_xticklabels(b_labs, fontsize=10.7, fontweight='bold')
 ax_b.set_ylabel('Bray-Curtis Dissimilarity')
-ax_b.text(-0.12, 1.07, 'b', transform=ax_b.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_b.text(-0.12, 1.07, 'b', transform=ax_b.transAxes, fontsize=16.7, fontweight='bold', va='top', ha='left')
 ax_b.set_title('Stage 2 asymmetric coalescence (HBC dominates MBI)', loc='left', fontweight='bold', pad=10)
 
 # Panel c: Functional Redundancy Decoupling
@@ -337,19 +338,19 @@ ax_c.plot([0.10, 0.62], [0.10, 0.62], ls='--', color='#555555', lw=1.0, label='1
 ax_c.set_xlim(0.10, 0.62); ax_c.set_ylim(0.0, 0.44)
 ax_c.set_xlabel('Taxonomic Dissimilarity (MAG Bray-Curtis)')
 ax_c.set_ylabel('Functional Dissimilarity (Bray-Curtis)')
-ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.0, loc='upper left')
-ax_c.text(-0.12, 1.07, 'c', transform=ax_c.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
-ax_c.set_title('Functional redundancy: KEGG & CAZyme buffered vs Hydrogenase plastic', loc='left', fontweight='bold', pad=10)
+ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=9.9, loc='upper left')
+ax_c.text(-0.12, 1.07, 'c', transform=ax_c.transAxes, fontsize=16.7, fontweight='bold', va='top', ha='left')
+ax_c.set_title('Functional redundancy: KEGG & CAZyme vs Hydrogenase', loc='left', fontweight='bold', pad=10)
 
 ax_ins = ax_c.inset_axes([0.60, 0.56, 0.35, 0.34])
 fr_means = [fr_k, fr_c, fr_h]
 ax_ins.bar([0, 1, 2], fr_means, color=['#009E73', '#0072B2', '#C84B31'], width=0.58, alpha=0.88, edgecolor='#222222', lw=0.6)
 for i, v in enumerate(fr_means):
-    ax_ins.text(i, v + 0.02, f'{v:.2f}', ha='center', va='bottom', fontsize=7.5, fontweight='bold')
-ax_ins.set_xticks([0, 1, 2]); ax_ins.set_xticklabels(['KEGG', 'CAZy', 'Hyd'], fontsize=7.5, fontweight='bold')
-ax_ins.set_ylim(0, 1.02); ax_ins.set_ylabel('FR', fontsize=7.5)
-ax_ins.set_title('Redundancy Index', fontsize=7.8, fontweight='bold', pad=3)
-ax_ins.tick_params(labelsize=7)
+    ax_ins.text(i, v + 0.02, f'{v:.2f}', ha='center', va='bottom', fontsize=9.3, fontweight='bold')
+ax_ins.set_xticks([0, 1, 2]); ax_ins.set_xticklabels(['KEGG', 'CAZy', 'Hyd'], fontsize=9.3, fontweight='bold')
+ax_ins.set_ylim(0, 1.02); ax_ins.set_ylabel('FR', fontsize=9.3)
+ax_ins.set_title('Redundancy Index', fontsize=9.7, fontweight='bold', pad=3)
+ax_ins.tick_params(labelsize=8.7)
 
 # Panel d: Hierarchical Coalescence Decoupling (July n=11)
 ax_d = fig.add_subplot(outer[1, 1])
@@ -370,15 +371,15 @@ for i, (lname, col) in enumerate(zip(lev_order, d_cols)):
     ax_d.errorbar(mu, i, xerr=ci95, fmt='D', color='#111111', mfc=col, mec='#111111',
                   ms=7.2, elinewidth=1.8, capsize=3.5, zorder=5)
     sig_txt = f"{mu:.1f}% ({p_to_label(p_t)})"
-    ax_d.text(102.5, i, sig_txt, va='center', ha='left', fontsize=8.3,
+    ax_d.text(102.5, i, sig_txt, va='center', ha='left', fontsize=10.3,
               fontweight='bold' if i == 4 else 'normal', color='#C84B31' if i == 4 else '#111111')
 
-ax_d.set_yticks(y_positions); ax_d.set_yticklabels([l.replace('\n', ' ') for l in lev_order], fontsize=8.8, fontweight='bold')
+ax_d.set_yticks(y_positions); ax_d.set_yticklabels([l.replace('\n', ' ') for l in lev_order], fontsize=10.9, fontweight='bold')
 ax_d.set_ylim(4.65, -0.78); ax_d.set_xlim(15, 148); ax_d.set_xticks([20, 40, 50, 60, 80, 100])
 ax_d.set_xlabel('HBI Inoculum Share in MBI (NNLS, %)')
-ax_d.text(48.0, -0.52, '← LBI-biased', fontsize=8.0, color='#B87300', ha='right', va='center', fontweight='bold')
-ax_d.text(52.0, -0.52, 'HBI-dominated →', fontsize=8.0, color='#0072B2', ha='left', va='center', fontweight='bold')
-ax_d.text(-0.12, 1.07, 'd', transform=ax_d.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_d.text(48.0, -0.52, '← LBI-biased', fontsize=9.9, color='#B87300', ha='right', va='center', fontweight='bold')
+ax_d.text(52.0, -0.52, 'HBI-dominated →', fontsize=9.9, color='#0072B2', ha='left', va='center', fontweight='bold')
+ax_d.text(-0.12, 1.07, 'd', transform=ax_d.transAxes, fontsize=16.7, fontweight='bold', va='top', ha='left')
 ax_d.set_title('Hierarchical coalescence decoupling: Hydrogenase stays at 50%', loc='left', fontweight='bold', pad=12)
 
 for ext in ['png', 'pdf', 'svg']:

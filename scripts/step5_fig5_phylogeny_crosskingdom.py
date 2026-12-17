@@ -35,9 +35,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.85,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 8.8,
-    'ytick.labelsize': 8.8,
-    'axes.labelsize': 9.6,
+    'xtick.labelsize': 10.4,
+    'ytick.labelsize': 10.4,
+    'axes.labelsize': 11.3,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -320,7 +320,7 @@ ax_rad.axis('off')
 
 # Clean compact center label inside root ring (r < 0.14)
 ax_rad.text(0, 0, f"bac120\nn={N_leaf}\nP<0.001",
-            ha='center', va='center', fontsize=6.6, fontweight='bold', color='#222222')
+            ha='center', va='center', fontsize=7.8, fontweight='bold', color='#222222')
 
 # Complete legends cleanly positioned at bottom of polar panel (ALL Ring 1 colors + Ring 4 key!)
 leg_ph = [Patch(facecolor=PHY_PAL[p], label=p) for p in ['Bacillota_A', 'Bacteroidota', 'Bacillota_C', 'Bacillota_I', 'Spirochaetota', 'Verrucomicrobiota', 'Actinomycetota']] + [Patch(facecolor='#BBBBBB', label='Other')]
@@ -331,15 +331,15 @@ leg_rg = [
     Patch(facecolor='#0072B2', alpha=0.75, label=r'Ring 4 (+): MBI > LBI ($\log_2$FC)'),
     Patch(facecolor='#C84B31', alpha=0.75, label=r'Ring 4 (−): LBI > MBI ($\log_2$FC)'),
 ]
-l1 = ax_rad.legend(handles=leg_ph, title='Ring 1: Phylum', title_fontsize=7.8, fontsize=7.2,
+l1 = ax_rad.legend(handles=leg_ph, title='Ring 1: Phylum', title_fontsize=9.2, fontsize=8.5,
                    loc='lower left', bbox_to_anchor=(-0.08, -0.11), frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=2)
 ax_rad.add_artist(l1)
-ax_rad.legend(handles=leg_rg, title='Outer Rings (2–4)', title_fontsize=7.8, fontsize=7.2,
+ax_rad.legend(handles=leg_rg, title='Outer Rings (2–4)', title_fontsize=9.2, fontsize=8.5,
               loc='lower right', bbox_to_anchor=(1.08, -0.11), frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=1)
 
-ax_rad.text(-0.04, 1.15, 'a', transform=ax_rad.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
+ax_rad.text(-0.04, 1.15, 'a', transform=ax_rad.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
 ax_rad.set_title('Phylogenetic clustering of two-stage fates along GTDB-Tk bac120 tree',
-                 loc='left', fontsize=10.2, fontweight='bold', pad=28)
+                 loc='left', fontsize=12.0, fontweight='bold', pad=28)
 
 # ---------------- RIGHT COLUMN: PANELS B, C, D ----------------
 right_gs = gridspec.GridSpecFromSubplotSpec(3, 1, subplot_spec=outer[1], height_ratios=[1.0, 1.15, 1.0], hspace=0.36)
@@ -355,14 +355,14 @@ for i, r in phy_df.iterrows():
     st = p_star(r['Fisher_p'])
     if st:
         xm = max(r['Rescuer_pct'], r['Persist_pct'])
-        ax_b.text(xm + 1.0, i, st, va='center', ha='left', fontsize=8.8, fontweight='bold',
+        ax_b.text(xm + 1.0, i, st, va='center', ha='left', fontsize=10.4, fontweight='bold',
                   color='#C84B31' if r['Persist_pct'] > r['Rescuer_pct'] else '#0072B2')
-ax_b.set_yticks(y_p); ax_b.set_yticklabels(phy_df['Phylum'], fontsize=8.6, fontweight='bold')
+ax_b.set_yticks(y_p); ax_b.set_yticklabels(phy_df['Phylum'], fontsize=10.1, fontweight='bold')
 ax_b.invert_yaxis(); ax_b.set_xlim(0, 56)
-ax_b.set_xlabel('Share of Guild MAGs (%)', fontsize=9.2)
-ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.8, loc='lower right')
-ax_b.text(-0.18, 1.12, 'b', transform=ax_b.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_b.set_title('Phylum-level phylogenetic divergence (Fisher exact test)', loc='left', fontsize=10.2, fontweight='bold', pad=8)
+ax_b.set_xlabel('Share of Guild MAGs (%)', fontsize=10.9)
+ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=9.2, loc='lower right')
+ax_b.text(-0.18, 1.12, 'b', transform=ax_b.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
+ax_b.set_title('Phylum-level phylogenetic divergence (Fisher exact test)', loc='left', fontsize=12.0, fontweight='bold', pad=8)
 
 # Panel C: Species-Level Archaeal Dynamics (Reference Stacked Bar + SEM + Treatment Blocks)
 gs_c = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=right_gs[1], height_ratios=[8.5, 1.0], hspace=0.06)
@@ -379,19 +379,19 @@ sems_a = [ar_sems[g] / 1e3 for g in GRP_ORDER]
 ax_c.errorbar(range(5), bot_a, yerr=sems_a, fmt='none', ecolor='#333333', elinewidth=0.9, capsize=2.5, zorder=4)
 ax_c.axvline(1.5, color='#666666', ls='--', lw=0.9)
 ax_c.yaxis.grid(True, linestyle='-', color='#EFEFEF', lw=0.7, zorder=0)
-ax_c.set_xticks(range(5)); ax_c.set_xticklabels(GRP_ORDER, fontsize=9.0, fontweight='bold')
+ax_c.set_xticks(range(5)); ax_c.set_xticklabels(GRP_ORDER, fontsize=10.6, fontweight='bold')
 ax_c.tick_params(axis='x', length=0, pad=3)
-ax_c.set_xlim(-0.55, 4.55); ax_c.set_ylim(0, max(bot_a + sems_a) * 1.48)
-ax_c.set_ylabel(r'Archaea ($\times 10^3$ TPM)', fontsize=9.2)
-ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=6.9, ncol=2, loc='upper left', handlelength=1.0, columnspacing=0.6)
-ax_c.text(3.0, max(bot_a + sems_a)*1.08, r'$\mathit{Methanomethylophilus}$ sp001481295' + '\n' + 'peaks in MBI (P < 0.01 vs HBI)',
-          ha='center', fontsize=7.4, fontweight='bold', color='#6A4C93')
+ax_c.set_xlim(-0.55, 4.55); ax_c.set_ylim(0, max(bot_a + sems_a) * 1.72)
+ax_c.set_ylabel(r'Archaea ($\times 10^3$ TPM)', fontsize=10.9)
+ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.8, ncol=2, loc='upper left', handlelength=1.0, columnspacing=0.6)
+ax_c.text(3.35, max(bot_a + sems_a)*1.06, r'$\mathit{Methanomethylophilus}$ sp001481295' + '\n' + 'peaks in MBI (P < 0.01 vs HBI)',
+          ha='center', fontsize=8.7, fontweight='bold', color='#6A4C93')
 
 ax_ci.set_xlim(-0.55, 4.55); ax_ci.set_ylim(0, 1); ax_ci.axis('off')
 for ci, g in enumerate(GRP_ORDER):
     ax_ci.add_patch(Rectangle((ci - 0.27, 0.20), 0.54, 0.60, facecolor=GRP_PAL[g], edgecolor='#222222', lw=0.6))
-ax_c.text(-0.18, 1.12, 'c', transform=ax_c.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_c.set_title('Cross-kingdom archaeal species composition (187 MAGs)', loc='left', fontsize=10.2, fontweight='bold', pad=8)
+ax_c.text(-0.18, 1.12, 'c', transform=ax_c.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
+ax_c.set_title('Cross-kingdom archaeal species composition (187 MAGs)', loc='left', fontsize=12.0, fontweight='bold', pad=8)
 
 # Panel D: Cross-Kingdom Eukaryotes (Ciliates & Anaerobic Fungi normalized to Peak Group Mean)
 ax_d = fig.add_subplot(right_gs[2])
@@ -418,20 +418,20 @@ for i, (lab, ser) in enumerate(valid_euk):
         x1, x2 = i - 2*wd, i - wd
         y1 = 1.06
         ax_d.plot([x1, x1, x2, x2], [y1, y1+0.03, y1+0.03, y1], lw=0.75, c='#222222')
-        ax_d.text((x1+x2)/2, y1+0.032, st1, ha='center', va='bottom', fontsize=7.5, fontweight='bold')
+        ax_d.text((x1+x2)/2, y1+0.032, st1, ha='center', va='bottom', fontsize=8.8, fontweight='bold')
     if st2:
         x1, x2 = i, i + wd
         y2 = 1.14 if i == 3 else 0.78 if i == 0 else 0.78
         if i == 0: y2 = 0.88
         ax_d.plot([x1, x1, x2, x2], [y2, y2+0.03, y2+0.03, y2], lw=0.8, c='#6A4C93')
-        ax_d.text((x1+x2)/2, y2+0.032, st2, ha='center', va='bottom', fontsize=7.5, fontweight='bold', color='#6A4C93')
+        ax_d.text((x1+x2)/2, y2+0.032, st2, ha='center', va='bottom', fontsize=8.8, fontweight='bold', color='#6A4C93')
 
-ax_d.set_xticks(xd); ax_d.set_xticklabels([x[0] for x in valid_euk], fontsize=8.2, fontweight='bold')
+ax_d.set_xticks(xd); ax_d.set_xticklabels([x[0] for x in valid_euk], fontsize=9.7, fontweight='bold')
 ax_d.set_ylim(0, 1.44)
-ax_d.set_ylabel('Relative Abundance\n(Fraction of Peak Mean)', fontsize=8.8)
-ax_d.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=5, loc='upper right', fontsize=7.4, handlelength=1.0, columnspacing=0.6)
-ax_d.text(-0.18, 1.12, 'd', transform=ax_d.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_d.set_title('Rumen eukaryotes: holotrich ciliates & anaerobic fungi (114 genomes)', loc='left', fontsize=10.2, fontweight='bold', pad=8)
+ax_d.set_ylabel('Relative Abundance\n(Fraction of Peak Mean)', fontsize=10.4)
+ax_d.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=5, loc='upper right', fontsize=8.7, handlelength=1.0, columnspacing=0.6)
+ax_d.text(-0.18, 1.12, 'd', transform=ax_d.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
+ax_d.set_title('Rumen eukaryotes: holotrich ciliates & anaerobic fungi (114 genomes)', loc='left', fontsize=12.0, fontweight='bold', pad=8)
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'Figure5_Phylogeny_CrossKingdom.{ext}')

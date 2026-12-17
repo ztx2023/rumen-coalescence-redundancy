@@ -37,9 +37,9 @@ plt.rcParams.update({
     'axes.spines.right': False,
     'axes.linewidth': 0.85,
     'axes.edgecolor': '#222222',
-    'xtick.labelsize': 8.8,
-    'ytick.labelsize': 8.8,
-    'axes.labelsize': 9.6,
+    'xtick.labelsize': 10.6,
+    'ytick.labelsize': 10.6,
+    'axes.labelsize': 11.5,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -220,34 +220,34 @@ for ei, hname in enumerate(FOCAL_HYD):
     if st1:
         y1 = top_s1 + ymax_a * 0.03
         ax_a.plot([c+bar_offsets[0], c+bar_offsets[0], c+bar_offsets[1], c+bar_offsets[1]], [y1, y1+h_tk, y1+h_tk, y1], lw=0.8, c='#222222')
-        ax_a.text(c+(bar_offsets[0]+bar_offsets[1])/2, y1+h_tk, st1, ha='center', va='bottom', fontsize=8.0, fontweight='bold')
+        ax_a.text(c+(bar_offsets[0]+bar_offsets[1])/2, y1+h_tk, st1, ha='center', va='bottom', fontsize=9.6, fontweight='bold')
     st_hm = p_star(r['p_hm']); st_lm = p_star(r['p_lm'])
     if hname == 'NiFe1d' and st_hm:
         y2 = top_s2 + ymax_a * 0.03
         ax_a.plot([c+bar_offsets[3], c+bar_offsets[3], c+bar_offsets[4], c+bar_offsets[4]], [y2, y2+h_tk, y2+h_tk, y2], lw=0.95, c='#C84B31')
-        ax_a.text(c+(bar_offsets[3]+bar_offsets[4])/2, y2+h_tk, f'{st_hm} (MBI>HBI)', ha='center', va='bottom', fontsize=7.8, fontweight='bold', color='#C84B31')
+        ax_a.text(c+(bar_offsets[3]+bar_offsets[4])/2, y2+h_tk, f'{st_hm} (MBI>HBI)', ha='center', va='bottom', fontsize=9.4, fontweight='bold', color='#C84B31')
     elif st_lm:
         y2 = top_s2 + ymax_a * 0.03
         ax_a.plot([c+bar_offsets[2], c+bar_offsets[2], c+bar_offsets[3], c+bar_offsets[3]], [y2, y2+h_tk, y2+h_tk, y2], lw=0.85, c='#6A4C93')
-        ax_a.text(c+(bar_offsets[2]+bar_offsets[3])/2, y2+h_tk, st_lm, ha='center', va='bottom', fontsize=8.0, fontweight='bold', color='#6A4C93')
+        ax_a.text(c+(bar_offsets[2]+bar_offsets[3])/2, y2+h_tk, st_lm, ha='center', va='bottom', fontsize=9.6, fontweight='bold', color='#6A4C93')
 
-ax_a.text(centers[1] + 0.62, ymax_a * 1.15, r'Fermentative $\mathrm{H_2}$ Production', ha='center', fontsize=8.6, fontweight='bold', color='#0072B2')
-ax_a.text((centers[3]+centers[4])/2, ymax_a * 1.15, r'Respiratory $\mathrm{H_2}$ Uptake (LBC Legacy)', ha='center', fontsize=8.6, fontweight='bold', color='#C84B31')
-ax_a.text((centers[5]+centers[6])/2, ymax_a * 1.15, r'Methanogenic $\mathrm{H_2}$', ha='center', fontsize=8.6, fontweight='bold', color='#555555')
-ax_a.set_xticks(centers); ax_a.set_xticklabels(FOCAL_HYD, fontsize=9.8, fontweight='bold'); ax_a.tick_params(axis='x', length=0, pad=5)
-ax_a.set_ylabel(r'Hydrogenase Abundance ($\times 10^4$ TPM$\cdot$copy)', fontsize=9.5)
+ax_a.text(centers[1] + 0.62, ymax_a * 1.15, r'Fermentative $\mathrm{H_2}$ Production', ha='center', fontsize=10.3, fontweight='bold', color='#0072B2')
+ax_a.text((centers[3]+centers[4])/2, ymax_a * 1.15, r'Respiratory $\mathrm{H_2}$ Uptake (LBC Legacy)', ha='center', fontsize=10.3, fontweight='bold', color='#C84B31')
+ax_a.text((centers[5]+centers[6])/2, ymax_a * 1.15, r'Methanogenic $\mathrm{H_2}$', ha='center', fontsize=10.3, fontweight='bold', color='#555555')
+ax_a.set_xticks(centers); ax_a.set_xticklabels(FOCAL_HYD, fontsize=11.8, fontweight='bold'); ax_a.tick_params(axis='x', length=0, pad=5)
+ax_a.set_ylabel(r'Hydrogenase Abundance ($\times 10^4$ TPM$\cdot$copy)', fontsize=11.4)
 yt = ax_a.get_yticks(); ax_a.set_yticks(yt); ax_a.set_yticklabels([f'{y/1e4:.1f}' if y > 0 else '0' for y in yt])
 
 h_gen = [Rectangle((0, 0), 1, 1, facecolor=gen_colors[g], edgecolor='white', lw=0.4) for g in ['Others'] + list(reversed(stack_h[1:]))]
-leg1 = ax_a.legend(h_gen, ['Others'] + list(reversed(stack_h[1:])), title='Genus', title_fontsize=8.2, fontsize=7.4,
+leg1 = ax_a.legend(h_gen, ['Others'] + list(reversed(stack_h[1:])), title='Genus', title_fontsize=9.8, fontsize=8.9,
                    loc='upper left', bbox_to_anchor=(0.005, 0.99), frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=2, handlelength=1.1, columnspacing=0.8)
 ax_a.add_artist(leg1)
 h_grp = [Rectangle((0, 0), 1, 1, facecolor=GRP_PAL[g], edgecolor='#222222', lw=0.6) for g in GRP_ORDER]
-ax_a.legend(h_grp, ['LBC (S1)', 'HBC (S1)', 'LBI (S2)', 'MBI (S2)', 'HBI (S2)'], title='Treatment', title_fontsize=8.2, fontsize=7.6,
+ax_a.legend(h_grp, ['LBC (S1)', 'HBC (S1)', 'LBI (S2)', 'MBI (S2)', 'HBI (S2)'], title='Treatment', title_fontsize=9.8, fontsize=9.1,
             loc='upper right', bbox_to_anchor=(0.995, 0.99), frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=5, handlelength=1.2, columnspacing=0.9)
-ax_a.text(-0.055, 1.07, 'a', transform=ax_a.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
+ax_a.text(-0.055, 1.07, 'a', transform=ax_a.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
 ax_a.set_title(r'Chimeric $\mathrm{H_2}$ economy: MBI lowers fermentative FeFeA1 while retaining $\mathit{Mitsuokella}$/$\mathit{Selenomonas}$ NiFe1d',
-               loc='left', fontsize=10.2, fontweight='bold', pad=10)
+               loc='left', fontsize=12.2, fontweight='bold', pad=10)
 
 # Row 2: Panel B (Methanogenesis vs Alternative H2 Sinks) & Panel C (nrfA/narG & dsrAB Genus Tracing!)
 row2 = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], width_ratios=[1.12, 1.05], wspace=0.25)
@@ -276,14 +276,14 @@ for i, bc in enumerate(b_cols):
         ref = sink_df.loc[grp_cols['HBI'], bc].mean()
         ytop = max(sink_df.loc[grp_cols[g], bc].mean() / ref for g in ['LBI', 'MBI', 'HBI']) + 0.14
         ax_b.plot([i, i, i + wb, i + wb], [ytop, ytop+0.03, ytop+0.03, ytop], lw=0.85, c='#C84B31')
-        ax_b.text(i + wb/2, ytop+0.035, st, ha='center', va='bottom', fontsize=8.5, fontweight='bold', color='#C84B31')
+        ax_b.text(i + wb/2, ytop+0.035, st, ha='center', va='bottom', fontsize=10.2, fontweight='bold', color='#C84B31')
 
 ax_b.set_xlim(-0.55, len(b_cols) - 0.45); ax_bi.set_xlim(-0.55, len(b_cols) - 0.45); ax_bi.set_ylim(0, 1); ax_bi.axis('off')
-ax_b.set_ylim(0, 1.92); ax_b.set_xticks(xb); ax_b.set_xticklabels(b_cols, fontsize=8.0, fontweight='bold'); ax_b.tick_params(axis='x', length=0, pad=5)
+ax_b.set_ylim(0, 1.92); ax_b.set_xticks(xb); ax_b.set_xticklabels(b_cols, fontsize=9.6, fontweight='bold'); ax_b.tick_params(axis='x', length=0, pad=5)
 ax_b.set_ylabel('Relative Abundance / Ratio (HBI = 1.0)')
-ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=3, loc='upper right', fontsize=8.0)
-ax_b.text(-0.12, 1.09, 'b', transform=ax_b.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
-ax_b.set_title(r'Stage 2 methanogenesis vs competitive $\mathrm{H_2}$ sinks (* = MBI vs HBI)', loc='left', fontsize=10.2, fontweight='bold', pad=10)
+ax_b.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', ncol=3, loc='upper right', fontsize=9.6)
+ax_b.text(-0.12, 1.09, 'b', transform=ax_b.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
+ax_b.set_title(r'Stage 2 methanogenesis vs competitive $\mathrm{H_2}$ sinks (* = MBI vs HBI)', loc='left', fontsize=12.2, fontweight='bold', pad=10)
 
 # Panel C: Genus-Level Carriers of nrfA/narG (left) and dsrAB (right)
 gs_c = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=row2[1], wspace=0.30)
@@ -302,13 +302,13 @@ for idx_s, (ax_s, mat_s, sem_s, stitle, ylabel_s) in enumerate([
     ax_s.errorbar(range(5), bot_s, yerr=s_arr, fmt='none', ecolor='#333333', elinewidth=0.85, capsize=2.0, zorder=4)
     ax_s.axvline(1.5, color='#666666', ls='--', lw=0.9)
     ax_s.yaxis.grid(True, linestyle='-', color='#EFEFEF', lw=0.7, zorder=0)
-    ax_s.set_xticks(range(5)); ax_s.set_xticklabels(GRP_ORDER, fontsize=8.4, fontweight='bold')
+    ax_s.set_xticks(range(5)); ax_s.set_xticklabels(GRP_ORDER, fontsize=10.1, fontweight='bold')
     ax_s.set_ylim(0, max(bot_s + s_arr) * 1.48)
-    ax_s.set_ylabel(ylabel_s, fontsize=8.8)
-    ax_s.set_title(stitle, loc='left', fontsize=10.0, fontweight='bold', pad=10)
-    ax_s.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.0, loc='upper left', ncol=1, handlelength=1.0, labelspacing=0.28)
+    ax_s.set_ylabel(ylabel_s, fontsize=10.6)
+    ax_s.set_title(stitle, loc='left', fontsize=12.0, fontweight='bold', pad=10)
+    ax_s.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.4, loc='upper left', ncol=1, handlelength=1.0, labelspacing=0.28)
     if idx_s == 0:
-        ax_s.text(-0.26, 1.09, 'c', transform=ax_s.transAxes, fontsize=14.0, fontweight='bold', va='top', ha='left')
+        ax_s.text(-0.26, 1.09, 'c', transform=ax_s.transAxes, fontsize=16.8, fontweight='bold', va='top', ha='left')
 
 for ext in ['png', 'pdf', 'svg']:
     fp = os.path.join(FIG_DIR, f'Figure4_Chimeric_H2_Economy_Network.{ext}')

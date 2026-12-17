@@ -33,11 +33,11 @@ plt.rcParams.update({
     'ytick.major.width': 0.8,
     'xtick.major.size': 3.5,
     'ytick.major.size': 3.5,
-    'xtick.labelsize': 9.0,
-    'ytick.labelsize': 9.0,
-    'axes.labelsize': 10.0,
-    'axes.titlesize': 10.5,
-    'legend.fontsize': 8.2,
+    'xtick.labelsize': 11.0,
+    'ytick.labelsize': 11.0,
+    'axes.labelsize': 12.2,
+    'axes.titlesize': 12.8,
+    'legend.fontsize': 10.0,
     'figure.facecolor': 'white',
     'axes.facecolor': 'white',
     'pdf.fonttype': 42,
@@ -297,7 +297,7 @@ ax_a.axvline(0, color='#444444', ls='--', lw=0.85, zorder=1)
 
 # Annotate flagship MAGs cleanly
 flagships = [
-    ('Exp9MAG427', 'UBA1217', (0.35, 0.35)),
+    ('Exp9MAG427', 'UBA1217', (-0.95, 0.42)),
     ('RUG14538', 'Bact-19', (-1.5, 0.45)),
     ('BMAG-2344', 'Hominicoprocola', (0.35, -0.55)),
     ('HUN_Mitsuokella_jalaludinii_DSM_13811', 'M. jalaludinii', (-1.1, -0.75)),
@@ -307,17 +307,17 @@ for mid, name, (dx, dy) in flagships:
     if mid in fates_df.index:
         x0, y0 = fates_df.loc[mid, 'S1_HBC_vs_LBC_l2fc'], fates_df.loc[mid, 'S2_HBI_vs_LBI_l2fc']
         ax_a.annotate(name, xy=(x0, y0), xytext=(x0 + dx, y0 + dy),
-                      fontsize=7.8, fontweight='bold', color='#111111',
+                      fontsize=9.5, fontweight='bold', color='#111111',
                       arrowprops=dict(arrowstyle='-', color='#555555', lw=0.7), zorder=7)
 
 ax_a.set_xlim(-4.8, 6.2); ax_a.set_ylim(-3.6, 4.4)
 ax_a.set_xlabel(r'Stage 1 Buffer Selection: $\log_2\mathrm{FC}\ (\mathrm{HBC}/\mathrm{LBC})$')
 ax_a.set_ylabel(r'Stage 2 Inoculum Legacy: $\log_2\mathrm{FC}\ (\mathrm{HBI}/\mathrm{LBI})$')
 ax_a.text(0.03, 0.96, rf"Legacy persistence: $\rho = {rho_leg:.3f}\ (P < 10^{{-50}})$",
-          transform=ax_a.transAxes, va='top', fontsize=8.3, fontweight='bold',
+          transform=ax_a.transAxes, va='top', fontsize=10.1, fontweight='bold',
           bbox=dict(boxstyle='round,pad=0.25', fc='white', ec='#CCCCCC', lw=0.7))
-ax_a.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=7.5, loc='lower right')
-ax_a.text(-0.12, 1.07, 'a', transform=ax_a.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_a.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=9.2, loc='lower right')
+ax_a.text(-0.12, 1.07, 'a', transform=ax_a.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
 ax_a.set_title(f'Two-stage ecological fates of prevalent MAGs (n = {len(fates_df):,})', loc='left', fontweight='bold', pad=10)
 
 # ---------------- PANEL B: STAGE 1 -> STAGE 2 FATE PROPORTIONS ----------------
@@ -348,19 +348,19 @@ for row_i, (sub_df, cats, title_lbl) in enumerate([
         ax_b.barh(y_b[row_i], pct, left=left, height=0.48, color=col, edgecolor='white', lw=1.2)
         if pct >= 10:
             ax_b.text(left + pct/2, y_b[row_i], f"{short_lbl}\n{pct:.1f}% ({cnt})",
-                      ha='center', va='center', fontsize=8.0, fontweight='bold',
+                      ha='center', va='center', fontsize=9.8, fontweight='bold',
                       color='white' if col in ('#0072B2', '#3C5488', '#C84B31') else '#111111')
         elif pct >= 3.5:
             ax_b.text(left + pct/2, y_b[row_i] + 0.30, f"{short_lbl.replace(chr(10),' ')}: {pct:.1f}% ({cnt})",
-                      ha='center', va='bottom', fontsize=7.5, color='#222222')
+                      ha='center', va='bottom', fontsize=9.2, color='#222222')
         left += pct
 
 ax_b.set_yticks(y_b)
 ax_b.set_yticklabels([f'Acid-Sensitive\n(HBC > LBC, n={len(sens_sub)})', f'Acid-Tolerant\n(LBC > HBC, n={len(tol_sub)})'],
-                     fontsize=9.0, fontweight='bold')
+                     fontsize=11.0, fontweight='bold')
 ax_b.set_xlim(0, 100); ax_b.set_ylim(-0.55, 1.62)
 ax_b.set_xlabel('Proportion of Stage 1 Responsive MAGs (%)')
-ax_b.text(-0.12, 1.07, 'b', transform=ax_b.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_b.text(-0.12, 1.07, 'b', transform=ax_b.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
 ax_b.set_title('Stage 2 fate breakdown: Self-recovery vs biotic rescue vs persistence', loc='left', fontweight='bold', pad=10)
 
 # ---------------- PANEL C: CARRIER REDUNDANCY (N_eff) vs FUNCTIONAL LEGACY ----------------
@@ -395,18 +395,18 @@ for fn, (dx, dy) in label_feats:
         if isinstance(r, pd.DataFrame): r = r.iloc[0]
         x0, y0 = np.log10(r['N_eff_HBI']), r['Abs_l2FC_LBI_HBI']
         ax_c.annotate(fn, xy=(x0, y0), xytext=(x0 + dx, y0 + dy),
-                      fontsize=7.8, fontweight='bold',
+                      fontsize=9.5, fontweight='bold',
                       color='#C84B31' if r['Category'] == 'Hydrogenase' else '#005082',
                       arrowprops=dict(arrowstyle='-', color='#666666', lw=0.65), zorder=7)
 
 ax_c.set_xlabel(r'Effective Number of Carrier MAGs in HBI, $\log_{10}(N_{\mathrm{eff}})$')
 ax_c.set_ylabel(r'Stage 2 Functional Legacy $|\log_2\mathrm{FC}\ (\mathrm{LBI}/\mathrm{HBI})|$')
 ax_c.text(0.97, 0.95, rf"Spearman $\rho = {rho_neff_all:.3f}$" + "\n" + rf"$P = 8.30 \times 10^{{-23}}$",
-          transform=ax_c.transAxes, ha='right', va='top', fontsize=8.5, fontweight='bold',
+          transform=ax_c.transAxes, ha='right', va='top', fontsize=10.4, fontweight='bold',
           bbox=dict(boxstyle='round,pad=0.28', fc='white', ec='#CCCCCC', lw=0.7))
-ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.0, loc='upper center', bbox_to_anchor=(0.45, 0.99))
+ax_c.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=9.8, loc='upper center', bbox_to_anchor=(0.45, 0.99))
 ax_c.set_ylim(-0.05, neff_df['Abs_l2FC_LBI_HBI'].max() * 1.15)
-ax_c.text(-0.12, 1.07, 'c', transform=ax_c.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_c.text(-0.12, 1.07, 'c', transform=ax_c.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
 ax_c.set_title('Low carrier redundancy (Neff) predicts functional vulnerability', loc='left', fontweight='bold', pad=10)
 
 # ---------------- PANEL D: GENOMIC TRAIT SIGNATURES (RESCUER vs LBC-PERSISTENT) ----------------
@@ -449,16 +449,16 @@ for i, (r_l, p_l, p_v, (col, _)) in enumerate(zip(resc_l2, pers_l2, p_rps, trait
     xmax_i = max(r_l, p_l, 0.0)
     star = p_star(p_v)
     extra = f" ({pers_t[col].mean()*100:.1f}% vs {resc_t[col].mean()*100:.1f}%)" if col == 'Has_NiFe1d' else ""
-    ax_d.text(xmax_i + 0.12, i, f"{star}{extra}", va='center', ha='left', fontsize=8.2,
+    ax_d.text(xmax_i + 0.12, i, f"{star}{extra}", va='center', ha='left', fontsize=10.0,
               fontweight='bold' if star != 'ns' else 'normal', color='#C84B31' if col == 'Has_NiFe1d' else '#222222')
 
 ax_d.set_yticks(y_t)
-ax_d.set_yticklabels([x[1] for x in trait_specs], fontsize=8.6, fontweight='bold')
+ax_d.set_yticklabels([x[1] for x in trait_specs], fontsize=10.5, fontweight='bold')
 ax_d.invert_yaxis()
 ax_d.set_xlim(-1.6, 5.2)
 ax_d.set_xlabel(r'Genomic Enrichment vs Buffer-Insensitive MAGs, $\log_2(\mathrm{Fold})$')
-ax_d.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=8.2, loc='lower right')
-ax_d.text(-0.12, 1.07, 'd', transform=ax_d.transAxes, fontsize=13.5, fontweight='bold', va='top', ha='left')
+ax_d.legend(frameon=True, facecolor='white', edgecolor='#DDDDDD', fontsize=10.0, loc='lower right')
+ax_d.text(-0.12, 1.07, 'd', transform=ax_d.transAxes, fontsize=16.5, fontweight='bold', va='top', ha='left')
 ax_d.set_title(r'Genomic trait divergence: Why LBC $\mathrm{H_2}$-consumers persist in MBI', loc='left', fontweight='bold', pad=10)
 
 for ext in ['png', 'pdf', 'svg']:
